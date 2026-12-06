@@ -1,0 +1,41 @@
+# Menjalankan seluruh sistem: web (Nuxt) + api (Bun+worker).
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      API_BASE: http://api:3001
+      CORS_ORIGINS: http://localhost:3000
+      MAX_DURATION: "120"
+      MAX_UPLOAD_MB: "100"
+      MAX_CONCURRENCY: "1"
+      PUBLIC_MODE: "false"
+      # YTDLP_COOKIES: /data/cookies.txt
+      # YTDLP_PROXY: http://proxy:8080
+    volumes:
+      - media:/data/media
+      - work:/data/work
+      - store:/data/store
+      - bundle:/data/bundle
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      API_BASE: http://api:3001
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  media:
+  work:
+  store:
+  bundle:

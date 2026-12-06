@@ -1,0 +1,20 @@
+[Unit]
+Description=Lyric Code Video API (Bun + worker)
+After=network.target
+
+[Service]
+Type=simple
+User=lyric
+WorkingDirectory=/opt/lyric-video
+EnvironmentFile=/opt/lyric-video/.env
+# port < 3000 (default 2001), bind localhost; nginx yang terminasi TLS
+ExecStart=/usr/local/bin/bun run apps/api/src/server.ts
+Restart=always
+RestartSec=3
+# file kerja & persist di volume lokal
+ReadWritePaths=/opt/lyric-video/data
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

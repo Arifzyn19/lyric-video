@@ -1,0 +1,16 @@
+{
+  "lyrics": [
+    { "start": 1.0, "end": 4.0, "text": "Hujan turun pelan" },
+    { "start": 5.0, "end": 8.5, "text": "Aku menunggu kamu", "words": [ { "text": "Aku", "start": 5.0 }, { "text": "menunggu", "start": 6.0 }, { "text": "kamu", "start": 7.5 } ] },
+    { "start": 10.0, "end": 13.0, "text": "Di depan pintu" },
+    { "start": 14.0, "end": 17.5, "text": "Kamu tak datang" },
+    { "start": 19.0, "end": 22.0, "text": "Aku pun pergi" }
+  ],
+  "codeLines": [
+    { "index": 0, "code": "lagu.hujan();", "indent": 0 },
+    { "index": 1, "code": "lagu.menu(${kamu});", "indent": 0, "popup": true },
+    { "index": 2, "code": "const pintu = buka();", "indent": 0 },
+    { "index": 3, "code": "if (!kamu.datang) {", "indent": 0 },
+    { "index": 4, "code": "throw new Error(\"Aku pun pergi\");", "indent": 1 }
+  ]
+}
